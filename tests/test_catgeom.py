@@ -14,6 +14,7 @@ from catgeom import (
     metric_stereo,
     mirror,
     nac_sensitivity,
+    near_attack_geometry,
     perturb,
     read_cif_atoms,
     selftest,
@@ -92,3 +93,43 @@ def test_evaluate_complex_flags_missing_ligand():
     report = evaluate_complex(EXAMPLES / "8X3X.cif.gz", EXAMPLES / "8X3X.cif.gz", "NO_SUCH_LIG")
     assert report["rmsd"]["ok"] is False
     assert report["stereo"]["ok"] is False
+
+
+def test_near_attack_geometry_burgi_dunitz_and_prochiral_face(tmp_path: Path):
+    import math
+
+    # 1. Real HKAS structure 8X3X (TPP:C2 attacking ENO:C2; raw distance ~3.504 A -> NAC at d_max=3.6 A)
+    r_real = near_attack_geometry(EXAMPLES / "8X3X.cif.gz", "A/TPP:C2", "A/ENO:C2", d_max=3.6)
+    assert r_real["ok"] is True
+    assert r_real["attack_distance"] == 3.5
+    assert r_real["near_attack_conformation"] is True
+    assert "face" in r_real
+
+    # 2. Synthetic carbonyl electrophile in XY plane: E=C(0,0,0), O=(1.22,0,0), C1=(-0.75,1.30,0), C2=(-0.75,-1.30,0)
+    # Place Nu at d=3.00 A making exact 107.0 deg angle with C=O (+X axis), above plane (+Z) vs below (-Z)
+    theta = math.radians(107.0)
+    nx = 3.00 * math.cos(theta)
+    nz = 3.00 * math.sin(theta)
+    pdb_pos = tmp_path / "nac_pos.pdb"
+    pdb_neg = tmp_path / "nac_neg.pdb"
+    base_lines = [
+        f"HETATM    1  C   SUB A   1    {0.0:8.3f}{0.0:8.3f}{0.0:8.3f}  1.00 15.00           C",
+        f"HETATM    2  O   SUB A   1    {1.22:8.3f}{0.0:8.3f}{0.0:8.3f}  1.00 15.00           O",
+        f"HETATM    3  C1  SUB A   1    {-0.75:8.3f}{1.30:8.3f}{0.0:8.3f}  1.00 15.00           C",
+        f"HETATM    4  C2  SUB A   1    {-0.75:8.3f}{-1.30:8.3f}{0.0:8.3f}  1.00 15.00           C",
+    ]
+    pdb_pos.write_text(
+        "\n".join(base_lines + [f"ATOM      5  OG  SER A 195    {nx:8.3f}{0.0:8.3f}{nz:8.3f}  1.00 15.00           O"]) + "\n",
+        encoding="utf-8",
+    )
+    pdb_neg.write_text(
+        "\n".join(base_lines + [f"ATOM      5  OG  SER A 195    {nx:8.3f}{0.0:8.3f}{-nz:8.3f}  1.00 15.00           O"]) + "\n",
+        encoding="utf-8",
+    )
+
+    gp = near_attack_geometry(pdb_pos, {"resn": "SER", "atom": "OG"}, {"resn": "SUB", "atom": "C"}, {"resn": "SUB", "atom": "O"})
+    gn = near_attack_geometry(pdb_neg, "SER:OG", "SUB:C", "SUB:O")
+    assert gp["ok"] and gn["ok"]
+    assert gp["burgi_dunitz_angle"] == 107.0 and gp["bd_deviation_from_ideal"] == 0.0
+    assert gp["near_attack_conformation"] is True
+    assert gp["face"]["approach_side"] != gn["face"]["approach_side"]

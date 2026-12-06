@@ -19,6 +19,7 @@ unconstrained degrees of freedom of every NAC check.
 | 3 | **Metal coordination shell** | First-shell ligand Jaccard (`<= 2.8 Å`), reported both excluding and including waters | Missing coordinating residues without falsely penalizing omitted crystallographic waters |
 | 4 | **Covalent bond check** | Inter-residue and intra-ligand bond lengths (`[1.3, 1.9] Å`) across all copies | Broken cofactor–substrate covalent intermediates |
 | 5 | **NAC distance + sensitivity sweep** | Per-copy bond-forming distance, `3.0–5.0 Å` threshold sweep, and explicit blind DOFs | Binary pass/fail cutoffs that flip between chains of the same crystal |
+| 6 | **Bürgi–Dunitz trajectory & prochiral face** (`v0.2.0`) | Attack angle $\angle(\text{Nu–C=O})$ vs `107°` ideal + signed normal projection onto the electrophile's $sp^2$ substituent plane | Productive distance with non-productive trajectory or inverted prochiral face (`+normal` vs `-normal`) |
 
 ## Install
 

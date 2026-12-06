@@ -6,6 +6,7 @@ import json
 import sys
 
 from .evaluator import evaluate_complex, selftest
+from .reactive import near_attack_geometry
 
 
 def _parse_pair(spec: str) -> tuple[str, str]:
@@ -35,12 +36,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--nac", type=_parse_pair, help="Donor,acceptor selectors as 'RES1:ATOM1,RES2:ATOM2'.")
     ap.add_argument("--covalent-intra", type=_parse_triple, help="Intra-ligand bond as 'RESN,ATOM_A,ATOM_B'.")
     ap.add_argument("--covalent-inter", type=_parse_pair, help="Inter-residue covalent pair as 'RES1,RES2'.")
+    ap.add_argument("--attack", type=_parse_pair, help="Single-structure reactive geometry as 'NU_RES:ATOM,ELE_RES:ATOM' (uses --pred or --ref).")
+    ap.add_argument("--carbonyl-o", help="Optional carbonyl oxygen selector 'RES:ATOM' for Burgi-Dunitz angle with --attack.")
     ap.add_argument("--include-water", action="store_true", help="Include crystallographic waters when scoring metal coordination.")
     ap.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON.")
     args = ap.parse_args(argv)
 
     if args.selftest:
         return selftest(struct_dir=args.struct_dir)
+
+    if args.attack and (args.pred or args.ref) and not (args.ref and args.pred and args.lig):
+        target = args.pred or args.ref
+        res = near_attack_geometry(target, args.attack[0], args.attack[1], carbonyl_o=args.carbonyl_o)
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("ok") else 1
 
     if not (args.ref and args.pred and args.lig):
         ap.error("specify --selftest, or provide --ref, --pred, and --lig")

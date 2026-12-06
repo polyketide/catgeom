@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catgeom"
-version = "0.1.0"
-description = "Five-metric CPU evaluator for catalytic geometry in predicted enzyme-ligand complexes"
+version = "0.2.0"
+description = "CPU evaluator for catalytic geometry, Burgi-Dunitz attack trajectories, and prochiral face orientation in enzyme-ligand complexes"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

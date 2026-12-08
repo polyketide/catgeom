@@ -6,6 +6,7 @@ import json
 import sys
 
 from .evaluator import evaluate_complex, selftest
+from .html_report import render_catgeom_html
 from .reactive import near_attack_geometry
 
 
@@ -40,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--carbonyl-o", help="Optional carbonyl oxygen selector 'RES:ATOM' for Burgi-Dunitz angle with --attack.")
     ap.add_argument("--include-water", action="store_true", help="Include crystallographic waters when scoring metal coordination.")
     ap.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON.")
+    ap.add_argument("--html", help="Optional path to write a standalone interactive HTML dashboard.")
     args = ap.parse_args(argv)
 
     if args.selftest:
@@ -63,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
         covalent_inter=args.covalent_inter,
         exclude_water=not args.include_water,
     )
+    if args.attack:
+        report["reactive_attack"] = near_attack_geometry(args.pred, args.attack[0], args.attack[1], carbonyl_o=args.carbonyl_o, d_max=3.6)
+    if args.html:
+        from pathlib import Path as _P
+        _P(args.html).write_text(render_catgeom_html([{"label_en": f"Ligand {args.lig}", "label_ja": f"リガンド {args.lig}", "report": report}], standalone=True), encoding="utf-8")
     if args.as_json:
         print(json.dumps(report, indent=2))
     else:

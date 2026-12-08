@@ -1,6 +1,6 @@
 # catgeom
 
-[![ci](https://github.com/polyketide/catgeom/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/catgeom/actions/workflows/ci.yml)
+[![ci](https://github.com/polyketide/catgeom/actions/workflows/ci.yml/badge.svg)](https://github.com/polyketide/catgeom/actions/workflows/ci.yml) [![webapp](https://img.shields.io/badge/Web_App-Live_(Zero--Install_·_EN%2F日本語)-2563eb)](https://polyketide.github.io/catgeom/)
 
 A CPU-only, five-metric evaluator for **catalytic geometry** in predicted enzyme–ligand complexes.
 
@@ -24,6 +24,18 @@ catgeom --ref examples/hkas/8X3X.cif.gz --pred examples/hkas/8X3X.cif.gz \
 ```
 
 ![catgeom CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
+
+### Interactive HTML: Choose Mode A (Browser) or Mode B (CLI `--html`)
+
+- **Mode A (Zero-Install Browser App)**: **[▶ Open Interactive Browser Viewer (`https://polyketide.github.io/catgeom/`)](https://polyketide.github.io/catgeom/)** — zero-install interactive browser inspector with `EN / 日本語` toggle.
+- **Mode B (Offline Single-File HTML from CLI)**: generate a zero-CDN standalone interactive file ([`examples/demo/8X3X_eval_report.html`](examples/demo/8X3X_eval_report.html)) for local review or automated pipelines:
+
+```bash
+catgeom --ref examples/hkas/8X3X.cif.gz --pred examples/hkas/8X3X.cif.gz --lig ENO --nac "TPP:C2,ENO:C2" --html examples/demo/8X3X_eval_report.html
+```
+
+![catgeom interactive browser web app preview](examples/demo/webapp_preview.png)
 
 ## The five metrics
 

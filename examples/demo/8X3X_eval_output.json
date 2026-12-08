@@ -146,5 +146,27 @@
       "active-site water and hydrogen-bond network"
     ],
     "rule": "This window constrains only one distance DOF; do not use it alone to rank substrates that differ along unconstrained coordinates."
+  },
+  "reactive_attack": {
+    "ok": true,
+    "nucleophile": "TPP601:C2",
+    "electrophile": "ENO603:C2",
+    "attack_distance": 3.5,
+    "near_attack_conformation": true,
+    "nac_detail": {
+      "distance_ok(<=3.6 A)": true,
+      "angle_ok(107+/-20 deg)": null
+    },
+    "face": {
+      "substituents": [
+        "ENO603:O4",
+        "ENO603:C3",
+        "ENO603:C1"
+      ],
+      "nu_perpendicular_from_plane_A": 2.83,
+      "approach_side": "-normal",
+      "note": "Nu approaches on the '-normal' side of the O4/C3/C1 plane. Mapping +/-normal to Re/Si requires substituent CIP priorities."
+    },
+    "note": "Geometric readout (attack distance, Burgi-Dunitz angle, NAC window, and signed prochiral face). Record coordinate provenance (crystal complex vs docked pose vs MD frame)."
   }
 }

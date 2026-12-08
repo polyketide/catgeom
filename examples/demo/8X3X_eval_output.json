@@ -1,0 +1,150 @@
+{
+  "ref": "examples/hkas/8X3X.cif.gz",
+  "pred": "examples/hkas/8X3X.cif.gz",
+  "ligand": "ENO",
+  "rmsd": {
+    "ok": true,
+    "rmsd_A": 0.0,
+    "method": "RDKit CalcRMS (symmetry-aware, unaligned; connectivity from 3D)"
+  },
+  "stereo": {
+    "ok": true,
+    "n_centres": 0,
+    "n_hydrogens": 7,
+    "centres": [],
+    "note": "CIP assigned from 3D coordinates; '?' marks unassigned centers"
+  },
+  "metal": {
+    "ok": true,
+    "exclude_water": true,
+    "cutoff_A": 2.8,
+    "n_ref": 2,
+    "n_pred": 2,
+    "rows": [
+      {
+        "ref": "MG/A604",
+        "matched": true,
+        "metal_shift_A": 0.0,
+        "n_coord_ref": 5,
+        "n_coord_pred": 5,
+        "shared_ligands": 5,
+        "jaccard": 1.0,
+        "missing_in_pred": [],
+        "extra_in_pred": []
+      },
+      {
+        "ref": "MG/B604",
+        "matched": true,
+        "metal_shift_A": 0.0,
+        "n_coord_ref": 5,
+        "n_coord_pred": 5,
+        "shared_ligands": 5,
+        "jaccard": 1.0,
+        "missing_in_pred": [],
+        "extra_in_pred": []
+      }
+    ],
+    "note": "waters excluded (default) to avoid penalizing predictors that omit crystallographic waters"
+  },
+  "nac": {
+    "ok": true,
+    "d_A": 3.5,
+    "within_window": true,
+    "pair": "TPP/A601:C2 ... ENO/A603:C2",
+    "window": {
+      "d_max_A": 4.0,
+      "angle_deg": [
+        90.0,
+        130.0
+      ]
+    },
+    "note": "always pair with nac_sensitivity() to inspect per-copy spread and threshold dependence"
+  },
+  "nac_sensitivity": {
+    "ok": true,
+    "per_copy": [
+      {
+        "chain": "A",
+        "donor": "TPP601:C2",
+        "acceptor": "ENO603:C2",
+        "d_A": 3.5
+      },
+      {
+        "chain": "B",
+        "donor": "TPP601:C2",
+        "acceptor": "ENO603:C2",
+        "d_A": 3.6
+      }
+    ],
+    "d_min_A": 3.5,
+    "d_max_A": 3.6,
+    "spread_A": 0.1,
+    "sweep": [
+      {
+        "d_max_A": 3.0,
+        "n_in": 0,
+        "of": 2,
+        "verdict": "all_out"
+      },
+      {
+        "d_max_A": 3.2,
+        "n_in": 0,
+        "of": 2,
+        "verdict": "all_out"
+      },
+      {
+        "d_max_A": 3.4,
+        "n_in": 0,
+        "of": 2,
+        "verdict": "all_out"
+      },
+      {
+        "d_max_A": 3.5,
+        "n_in": 1,
+        "of": 2,
+        "verdict": "partial"
+      },
+      {
+        "d_max_A": 3.6,
+        "n_in": 2,
+        "of": 2,
+        "verdict": "all_in"
+      },
+      {
+        "d_max_A": 3.8,
+        "n_in": 2,
+        "of": 2,
+        "verdict": "all_in"
+      },
+      {
+        "d_max_A": 4.0,
+        "n_in": 2,
+        "of": 2,
+        "verdict": "all_in"
+      },
+      {
+        "d_max_A": 4.5,
+        "n_in": 2,
+        "of": 2,
+        "verdict": "all_in"
+      },
+      {
+        "d_max_A": 5.0,
+        "n_in": 2,
+        "of": 2,
+        "verdict": "all_in"
+      }
+    ],
+    "flip_at_A": 3.6,
+    "constrains": [
+      "bond-forming interatomic distance (1 DOF)"
+    ],
+    "blind_to": [
+      "attack trajectory angle (donor-electrophile-leaving group)",
+      "prochiral face / substituent stereochemical orientation",
+      "cofactor ring conformation and torsion",
+      "active-site water and hydrogen-bond network"
+    ],
+    "rule": "This window constrains only one distance DOF; do not use it alone to rank substrates that differ along unconstrained coordinates."
+  }
+}

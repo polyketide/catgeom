@@ -1,0 +1,6 @@
+Ligand: ENO
+  1. RMSD   : {'ok': True, 'rmsd_A': 0.0, 'method': 'RDKit CalcRMS (symmetry-aware, unaligned; connectivity from 3D)'}
+  2. Stereo : {'ok': True, 'n_centres': 0, 'n_hydrogens': 7, 'centres': [], 'note': "CIP assigned from 3D coordinates; '?' marks unassigned centers"}
+  3. Metal  : {'ok': True, 'exclude_water': True, 'cutoff_A': 2.8, 'n_ref': 2, 'n_pred': 2, 'rows': [{'ref': 'MG/A604', 'matched': True, 'metal_shift_A': 0.0, 'n_coord_ref': 5, 'n_coord_pred': 5, 'shared_ligands': 5, 'jaccard': 1.0, 'missing_in_pred': [], 'extra_in_pred': []}, {'ref': 'MG/B604', 'matched': True, 'metal_shift_A': 0.0, 'n_coord_ref': 5, 'n_coord_pred': 5, 'shared_ligands': 5, 'jaccard': 1.0, 'missing_in_pred': [], 'extra_in_pred': []}], 'note': 'waters excluded (default) to avoid penalizing predictors that omit crystallographic waters'}
+  5. NAC    : {'ok': True, 'd_A': 3.5, 'within_window': True, 'pair': 'TPP/A601:C2 ... ENO/A603:C2', 'window': {'d_max_A': 4.0, 'angle_deg': [90.0, 130.0]}, 'note': 'always pair with nac_sensitivity() to inspect per-copy spread and threshold dependence'}
+  5b. Sweep : spread=0.1 A, flip_at=3.6 A

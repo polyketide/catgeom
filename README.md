@@ -10,6 +10,21 @@ covalent intermediate, or missing the near-attack conformation (NAC). `catgeom` 
 explicitly, flags missing inputs rather than fabricating scores, and reports the threshold sensitivity and
 unconstrained degrees of freedom of every NAC check.
 
+## Quick Demo (Input → Command → Output)
+
+| Step | Clickable sample file(s) | Format & contents |
+| :--- | :--- | :--- |
+| **Input** | [`examples/hkas/8X3X.cif.gz`](examples/hkas/8X3X.cif.gz) · [`examples/hkas/8XOD.cif.gz`](examples/hkas/8XOD.cif.gz) | Public X-ray mmCIF complexes (`BbmA–ThDP–ENO–Mg²⁺` and `CsmA` covalent adduct `A1LX0`) |
+| **Runner** | [`examples/demo/run_demo.sh`](examples/demo/run_demo.sh) | Reproducible CLI evaluation script |
+| **Output** | [`examples/demo/8X3X_eval_output.json`](examples/demo/8X3X_eval_output.json) · [`8X3X_eval_summary.txt`](examples/demo/8X3X_eval_summary.txt) · [`8XOD_covalent_stereo.txt`](examples/demo/8XOD_covalent_stereo.txt) | 6-layer JSON & summary report: unaligned RMSD, 3D CIP `R/S`, `Mg²⁺` shell Jaccard, covalent bond lengths, NAC sensitivity & Bürgi–Dunitz face |
+
+```bash
+catgeom --ref examples/hkas/8X3X.cif.gz --pred examples/hkas/8X3X.cif.gz \
+  --lig ENO --nac "TPP:C2,ENO:C2" --attack "A/TPP:C2,A/ENO:C2" --json > examples/demo/8X3X_eval_output.json
+```
+
+![catgeom CLI terminal run screenshot](examples/demo/terminal_demo.png)
+
 ## The five metrics
 
 | # | Metric | What it checks | Failure mode it catches |
